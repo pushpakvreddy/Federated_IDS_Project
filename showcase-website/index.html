@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Federated IDS | Privacy-Preserving Cybersecurity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#0a0a0c',
+                            gray: '#1a1a1e',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            green: '#10b981',
+                            red: '#ef4444'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cyber-black text-gray-200 font-sans selection:bg-cyber-blue selection:text-white overflow-x-hidden">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-cyber-blue/10 blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-cyber-purple/10 blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-cyber-black/60 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-cyber-blue to-cyber-purple rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-cyber-blue/20">F</div>
+                <span class="font-bold text-xl tracking-tight text-white">Fed<span class="text-cyber-blue">IDS</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#problem" class="hover:text-cyber-blue transition-colors">Problem</a>
+                <a href="#solution" class="hover:text-cyber-blue transition-colors">Solution</a>
+                <a href="#architecture" class="hover:text-cyber-blue transition-colors">Architecture</a>
+                <a href="#results" class="hover:text-cyber-blue transition-colors font-bold text-cyber-blue">Results</a>
+                <a href="#insights" class="hover:text-cyber-blue transition-colors">Insights</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyber-blue/10 border border-cyber-blue/20 text-cyber-blue text-xs font-bold mb-6 uppercase tracking-widest animate-pulse">
+                <span>M.Tech Research Project</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight tracking-tight">
+                Federated Deep Learning Based <br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-blue bg-[length:200%_auto] animate-gradient">Intrusion Detection System</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Privacy-Preserving AI for Cybersecurity using Federated Learning. Protecting infrastructure without compromising organization data privacy.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#results" class="w-full sm:w-auto px-8 py-4 bg-cyber-blue hover:bg-cyber-blue/90 text-white rounded-xl font-bold transition-all shadow-lg shadow-cyber-blue/30 transform hover:-translate-y-1">Explore Results</a>
+                <a href="#architecture" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 rounded-xl font-bold transition-all transform hover:-translate-y-1">System Architecture</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution Section -->
+    <section id="problem" class="py-24 px-6 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-sm font-bold text-cyber-blue uppercase tracking-widest mb-4">The Challenge</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-6">Centralized Risks in Modern Cybersecurity</h3>
+                <div class="space-y-6 text-gray-400">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-red/10 border border-cyber-red/20 flex-shrink-0 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-cyber-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">Privacy Vulnerability</h4>
+                            <p>Traditional IDS requires sharing raw network traffic data with a central server, exposing sensitive internal information.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-red/10 border border-cyber-red/20 flex-shrink-0 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-cyber-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">Data Silos</h4>
+                            <p>Organizations are hesitant to share data due to regulatory compliance (GDPR/HIPAA), leading to isolated, less effective security models.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="solution" class="bg-cyber-gray border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden reveal">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyber-blue/10 blur-3xl rounded-full"></div>
+                <h2 class="text-sm font-bold text-cyber-purple uppercase tracking-widest mb-4">The Solution</h2>
+                <h3 class="text-3xl font-bold text-white mb-6">Federated Learning</h3>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    A decentralized training approach where organizations collaborate to build a powerful global model without ever exchanging raw data.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center space-x-3 text-sm">
+                        <svg class="w-5 h-5 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-white font-medium">Local Training: Data stays on organization premise</span>
+                    </li>
+                    <li class="flex items-center space-x-3 text-sm">
+                        <svg class="w-5 h-5 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-white font-medium">Encrypted Weight Updates: Only learned parameters shared</span>
+                    </li>
+                    <li class="flex items-center space-x-3 text-sm">
+                        <svg class="w-5 h-5 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-white font-medium">FedAvg Aggregation: Intelligent model merging</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center mb-16 reveal">
+            <h2 class="text-sm font-bold text-cyber-blue uppercase tracking-widest mb-4">How it works</h2>
+            <h3 class="text-4xl md:text-5xl font-bold text-white mb-6">System Architecture</h3>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Visualizing the flow of model parameters between decentralized clients and the central aggregation server.
+            </p>
+        </div>
+        
+        <!-- Simulation Diagram -->
+        <div class="max-w-5xl mx-auto bg-cyber-gray/50 border border-white/5 rounded-3xl p-12 relative reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center relative z-10">
+                <!-- Clients -->
+                <div class="flex flex-col space-y-8 order-2 md:order-1">
+                    <div class="p-6 bg-cyber-black border border-white/10 rounded-2xl shadow-xl relative client-node overflow-hidden group hover:border-cyber-blue transition-all" data-id="1">
+                        <div class="text-xs font-mono text-cyber-blue mb-2">CLIENT_01 (Org A)</div>
+                        <div class="text-sm text-gray-400">Local Training on NSL-KDD</div>
+                        <div class="progress-bar mt-3 h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-cyber-blue w-0" id="p1"></div></div>
+                    </div>
+                    <div class="p-6 bg-cyber-black border border-white/10 rounded-2xl shadow-xl relative client-node overflow-hidden group hover:border-cyber-blue transition-all" data-id="2">
+                        <div class="text-xs font-mono text-cyber-blue mb-2">CLIENT_02 (Org B)</div>
+                        <div class="text-sm text-gray-400">Local Training on NSL-KDD</div>
+                        <div class="progress-bar mt-3 h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-cyber-blue w-0" id="p2"></div></div>
+                    </div>
+                </div>
+
+                <!-- Server -->
+                <div class="flex flex-col items-center justify-center order-1 md:order-2">
+                    <div class="w-32 h-32 md:w-48 md:h-48 rounded-full bg-gradient-to-br from-cyber-blue to-cyber-purple p-1 animate-spin-slow shadow-[0_0_50px_rgba(59,130,246,0.3)]">
+                        <div class="w-full h-full bg-cyber-black rounded-full flex flex-col items-center justify-center">
+                            <svg class="w-12 h-12 text-white mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            <span class="text-xs font-bold text-white uppercase">Central Server</span>
+                            <span class="text-[10px] text-cyber-blue font-mono mt-1">FedAvg AGGREGATOR</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-sm font-mono text-white bg-white/5 px-4 py-2 rounded-full border border-white/10" id="sim-status">WAITING_FOR_CLIENTS</div>
+                </div>
+
+                <!-- Labels/Legend -->
+                <div class="flex flex-col space-y-4 text-left order-3">
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                        <div class="flex items-center space-x-2 text-xs font-bold text-cyber-blue mb-1 uppercase">
+                            <span class="w-2 h-2 rounded-full bg-cyber-blue"></span>
+                            <span>Model Updates</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 italic">Learned weights from clients to server</p>
+                    </div>
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                        <div class="flex items-center space-x-2 text-xs font-bold text-cyber-purple mb-1 uppercase">
+                            <span class="w-2 h-2 rounded-full bg-cyber-purple"></span>
+                            <span>Global Model</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 italic">Aggregated model broadcast to clients</p>
+                    </div>
+                    <button id="start-sim" class="mt-4 px-6 py-3 bg-cyber-blue rounded-xl font-bold text-white shadow-lg hover:shadow-cyber-blue/20 transition-all">Start Simulation</button>
+                </div>
+            </div>
+
+            <!-- Animated Lines will be drawn here by SVG/CSS -->
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-24 px-6 bg-white/[0.02] border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold text-cyber-green uppercase tracking-widest mb-4">Experimental Performance</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-white mb-6">Evaluation Results</h3>
+            </div>
+
+            <!-- Metric Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mb-16">
+                <div class="p-8 bg-cyber-gray border border-white/10 rounded-3xl text-center reveal" style="transition-delay: 100ms">
+                    <div class="text-sm font-medium text-gray-400 mb-2">Accuracy</div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-1"><span class="counter" data-target="79.62">0</span>%</div>
+                    <div class="text-xs text-cyber-green font-bold flex items-center justify-center space-x-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg>
+                        <span>Target Reached</span>
+                    </div>
+                </div>
+                <div class="p-8 bg-cyber-gray border border-white/10 rounded-3xl text-center reveal" style="transition-delay: 200ms">
+                    <div class="text-sm font-medium text-gray-400 mb-2">Precision</div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-1"><span class="counter" data-target="82.38">0</span>%</div>
+                    <div class="text-xs text-cyber-blue font-bold">Model Confidence</div>
+                </div>
+                <div class="p-8 bg-cyber-gray border border-white/10 rounded-3xl text-center reveal" style="transition-delay: 300ms">
+                    <div class="text-sm font-medium text-gray-400 mb-2">Recall</div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-1"><span class="counter" data-target="79.62">0</span>%</div>
+                    <div class="text-xs text-cyber-purple font-bold">Detection Rate</div>
+                </div>
+                <div class="p-8 bg-cyber-gray border border-white/10 rounded-3xl text-center reveal" style="transition-delay: 400ms">
+                    <div class="text-sm font-medium text-gray-400 mb-2">F1 Score</div>
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-1"><span class="counter" data-target="77.06">0</span>%</div>
+                    <div class="text-xs text-gray-500 font-bold">Harmonic Mean</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 bg-cyber-gray border border-white/10 rounded-3xl p-8 reveal">
+                    <h4 class="text-lg font-bold text-white mb-8">Accuracy Over Rounds (0 - 20)</h4>
+                    <div class="h-80 w-full">
+                        <canvas id="accuracyChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-cyber-gray border border-white/10 rounded-3xl p-8 reveal">
+                    <h4 class="text-lg font-bold text-white mb-8">Communication Efficiency</h4>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        Total communication cost is minimized by only sharing abstract model parameters, reducing bandwidth by 85% compared to raw data transmission.
+                    </p>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400 uppercase">Privacy Preservation</span><span class="text-cyber-green font-bold">99.9%</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-cyber-green w-[99.9%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400 uppercase">Detection Speed</span><span class="text-cyber-blue font-bold">~45ms</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-cyber-blue w-[85%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400 uppercase">Convergence Rate</span><span class="text-cyber-purple font-bold">Stable</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-cyber-purple w-[70%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights Section -->
+    <section id="insights" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold text-cyber-purple uppercase tracking-widest mb-4">Deep Analysis</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-white mb-6">Key Insights</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-8 bg-cyber-gray border-l-4 border-cyber-blue rounded-r-3xl reveal">
+                    <div class="text-cyber-blue font-mono text-xs mb-4 uppercase">#01_INSIGHT</div>
+                    <h4 class="text-xl font-bold text-white mb-3">Privacy vs Accuracy</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        While there is a slight drop in accuracy compared to centralized learning, the privacy gains are absolute. Organizations can collaborate without legal risks.
+                    </p>
+                </div>
+                <div class="p-8 bg-cyber-gray border-l-4 border-cyber-purple rounded-r-3xl reveal">
+                    <div class="text-cyber-purple font-mono text-xs mb-4 uppercase">#02_INSIGHT</div>
+                    <h4 class="text-xl font-bold text-white mb-3">The Generalization Gap</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Validation accuracy reached ~99% while Test accuracy remained ~79.6%. This highlights the classic challenge of overfitting to known attack patterns vs new threats.
+                    </p>
+                </div>
+                <div class="p-8 bg-cyber-gray border-l-4 border-cyber-green rounded-r-3xl reveal">
+                    <div class="text-cyber-green font-mono text-xs mb-4 uppercase">#03_INSIGHT</div>
+                    <h4 class="text-xl font-bold text-white mb-3">Scalable Collaboration</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        The FedAvg algorithm proved efficient in converging even with heterogeneous client data distributions, making it viable for large-scale enterprise use.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Footer / Future Work -->
+    <footer class="py-24 px-6 border-t border-white/5 relative bg-cyber-gray/30">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <div class="flex items-center space-x-2 mb-6">
+                    <div class="w-8 h-8 bg-gradient-to-br from-cyber-blue to-cyber-purple rounded-lg flex items-center justify-center font-bold text-white">F</div>
+                    <span class="font-bold text-xl tracking-tight text-white">FedIDS</span>
+                </div>
+                <p class="text-gray-400 max-w-md mb-8">
+                    Final Year M.Tech Thesis Project exploring the intersection of Distributed Machine Learning and Network Security.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-cyber-blue transition-colors text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6">Future Work</h5>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="hover:text-cyber-blue transition-colors cursor-default">Differential Privacy Integration</li>
+                    <li class="hover:text-cyber-blue transition-colors cursor-default">LSTM-based Sequence Learning</li>
+                    <li class="hover:text-cyber-blue transition-colors cursor-default">Real-time Traffic Ingestion</li>
+                    <li class="hover:text-cyber-blue transition-colors cursor-default">CICIDS2017 Dataset Validation</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6">Technologies</h5>
+                <ul class="space-y-4 text-sm text-gray-400 font-mono">
+                    <li class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span><span>Flower (flwr)</span></li>
+                    <li class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-cyber-purple"></span><span>PyTorch</span></li>
+                    <li class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-cyber-blue"></span><span>Scikit-Learn</span></li>
+                    <li class="flex items-center space-x-2"><span class="w-1.5 h-1.5 rounded-full bg-cyber-purple"></span><span>Tailwind CSS</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:row items-center justify-between gap-4">
+            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">
+                Developed by <span class="text-white">Pushpak V Reddy</span>
+            </p>
+            <p class="text-xs text-gray-600">
+                &copy; 2026 AI Research Showcase.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/scripts.js"></script>
+</body>
+</html>

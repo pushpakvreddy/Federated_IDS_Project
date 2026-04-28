@@ -1,0 +1,10 @@
+flwr[simulation]==1.5.0
+torch
+torchvision
+torchaudio
+pandas
+scikit-learn
+matplotlib
+seaborn
+numpy
+requests

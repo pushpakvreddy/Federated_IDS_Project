@@ -1,0 +1,80 @@
+========================================================================
+RESEARCH DOCUMENTATION: FEDERATED DEEP LEARNING BASED IDS
+========================================================================
+
+1. PROJECT OVERVIEW
+-------------------
+This project implements a privacy-preserving Intrusion Detection System (IDS) using Federated Learning (FL). In traditional centralized machine learning, sensitive network traffic data must be uploaded to a central server, posing significant privacy risks. This system allows multiple organizations to collaborate on a global threat detection model while keeping their raw data local.
+
+2. CORE CONCEPTS
+----------------
+- Federated Learning (FL): A decentralized training paradigm where only model weights are exchanged, not raw data.
+- FedAvg (Federated Averaging): The mathematical algorithm used by the server to aggregate local model updates into a generalized global model.
+- Privacy-Preserving: Ensures compliance with data protection laws (GDPR/HIPAA) by maintaining data residency.
+
+3. ADVANCED EVALUATION METRICS
+------------------------------
+To ensure research-level validation, the following metrics are implemented:
+
+A. FPR (False Positive Rate):
+   - Definition: The ratio of normal traffic incorrectly flagged as an attack.
+   - Significance: In cybersecurity, a high FPR causes "alert fatigue" for security analysts. Our goal is to keep this as low as possible.
+
+B. FNR (False Negative Rate):
+   - Definition: The ratio of actual attacks that the system failed to detect (missed threats).
+   - Significance: This is the most dangerous metric. A high FNR means the system is blind to active intrusions.
+
+C. Precision:
+   - Definition: Out of all alerts generated, how many were actually legitimate attacks?
+   - Significance: Measures the reliability of the system's alarms.
+
+D. Recall (Detection Rate):
+   - Definition: Out of all intrusions that occurred, how many did the system successfully catch?
+   - Significance: Measures the comprehensiveness of the security coverage.
+
+E. F1 Score:
+   - Definition: The harmonic mean of Precision and Recall.
+   - Significance: Best metric for imbalanced datasets like NSL-KDD, where normal traffic far outweighs specific attack types like U2R.
+
+4. VISUAL ANALYSIS TOOLS
+------------------------
+The system generates professional plots in the 'results/' folder:
+
+- Confusion Matrix (Multi-class):
+  Shows exactly which attacks are being confused with others. For example, it helps identify if 'DoS' attacks are being misclassified as 'Probe'.
+
+- ROC Curve (Receiver Operating Characteristic):
+  Plots TPR vs FPR. The Area Under the Curve (AUC) represents the model's ability to distinguish between classes. An AUC near 1.0 indicates a near-perfect classifier.
+
+- Accuracy/Loss vs Rounds:
+  Visualizes the convergence of the federated model. It shows how the global model improves as more organizations contribute their local knowledge.
+
+- Per-Client Accuracy:
+  Demonstrates the impact of "Non-IID" data (data that is not identically distributed). It shows how the global model performs across different organizations with varying traffic patterns.
+
+5. ABLATION STUDY
+-----------------
+We compared four different configurations to justify our architectural choices:
+1. Basic DNN: Baseline model with standard layers.
+2. DNN + Dropout: Added regularization to prevent overfitting to training data.
+3. DNN + Class Weights: Added cost-sensitive learning to handle rare attack classes (U2R/R2L).
+4. Final Federated Model: The collaborative model combining all optimizations across multiple nodes.
+
+6. END-TO-END WORKFLOW
+----------------------
+1. Data Preprocessing: Cleaning, scaling, and one-hot encoding the NSL-KDD dataset.
+2. Partitioning: Splitting the dataset into non-overlapping shards for different clients.
+3. Local Training: Each client trains the global model on its private data for several epochs.
+4. Weight Aggregation: The server collects updates and performs FedAvg to update the global model.
+5. Evaluation: The final model is tested against a completely unseen official test set (KDDTest+).
+6. Visualization: Results are plotted for research presentation and M.Tech viva.
+
+7. HOW TO RUN
+-------------
+1. Install dependencies: `pip install -r requirements.txt`
+2. Execute experiments: `python run_experiments.py`
+3. View Results: All charts and the ablation table are available in the `results/` directory.
+
+========================================================================
+Prepared for M.Tech Research Presentation & Viva Voce
+========================================================================
